@@ -315,7 +315,7 @@ textarea{min-height:100px;resize:vertical}
 .err{display:none;color:var(--red);font-size:12.5px;font-weight:600;margin-top:6px}
 .err.on{display:block}
 .ch{display:grid;gap:10px}
-.ch.c2{grid-template-columns:1fr 1fr}.ch.c3{grid-template-columns:repeat(3,1fr)}.ch.c5{grid-template-columns:repeat(5,1fr)}
+.ch.c2{grid-template-columns:1fr 1fr}.ch.c3{grid-template-columns:repeat(3,1fr)}.ch.c4{grid-template-columns:repeat(4,1fr)}.ch.c5{grid-template-columns:repeat(5,1fr)}
 .op{position:relative;display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:16px;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line2);transition:box-shadow .2s,background .2s,transform .35s var(--spring)}
 .op:hover{box-shadow:inset 0 0 0 1.5px #aeb6c4}
 .op:active{transform:scale(.985)}
@@ -476,7 +476,7 @@ details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:#f
   .fs{padding:26px 18px 22px}.fn{padding:14px 18px}.fn .meta{display:none}
   .fs-h h3{font-size:26px}
   .g{grid-template-columns:1fr 1fr}.s6,.s4,.s3{grid-column:span 2}.s2{grid-column:span 1}.s3.h{grid-column:span 1}
-  .ch.c2,.ch.c3{grid-template-columns:1fr}.ch.c5{grid-template-columns:repeat(3,1fr)}
+  .ch.c2,.ch.c3{grid-template-columns:1fr}.ch.c4{grid-template-columns:1fr 1fr}.ch.c5{grid-template-columns:repeat(3,1fr)}
   .op.v{flex-direction:row;align-items:center;padding:13px 14px}.op.v .rb{position:static;order:3}.op.v .pp{margin-left:auto}.op.v .ic{width:36px;height:36px}
   .paper{padding:16px}.paper-h .thumb{display:none}
   .rvw dl{grid-template-columns:1fr}.rvw dd{border-top:0;padding-top:0}
@@ -1076,7 +1076,7 @@ details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:#f
 
             <div class="paper" data-show="abm um" id="plakBox">
               <div class="paper-h"><span class="thumb" style="background:radial-gradient(circle at 50% 50%,#eef0f3 30%,#b7bdc5 32% 38%,#fff 40%)"></span><span><b>Stempelplaketten</b><small>auf den Kennzeichenschildern</small></span><button type="button" class="where" data-doc="plak"><svg class="i"><use href="#eye"/></svg>Wo finde ich das?</button></div>
-              <div class="co wrn" data-show="um" style="margin-bottom:14px"><svg class="i"><use href="#info"/></svg><span>Nur nötig, wenn Sie das bisherige Kennzeichen <strong>nicht</strong> behalten. Im Zweifel eintragen.</span></div>
+              <div class="co wrn" data-show="um" style="margin-bottom:14px"><svg class="i"><use href="#info"/></svg><span><strong>Pflicht</strong>, wenn Sie ein neues Kennzeichen bekommen (bisheriges nicht behalten). Im Zweifel eintragen.</span></div>
               <div class="g">
                 <div class="f s3 h" id="wrapVorne"><label for="kzv">Code vorne<span class="req" data-req="abm">*</span></label>
                   <input id="kzv" name="Kennzeichen-Code vorne" class="code" maxlength="3" data-len="3" placeholder="3 Zeichen" data-rule="len3" data-reqfor="abm" autocomplete="off" spellcheck="false" autocapitalize="off">
@@ -1120,7 +1120,7 @@ details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:#f
             <div class="g">
               <div class="f s6" data-firma><label for="firma">Firmenname<span class="req">*</span></label><input id="firma" name="Firmenname" autocomplete="organization"><span class="err" data-for="Firmenname">Bitte angeben.</span></div>
               <div class="f s6" data-privat data-show="um wieder adr neu"><label>Geschlecht<span class="req">*</span></label>
-                <div class="ch c3"><label class="op"><input type="radio" name="Geschlecht" value="Weiblich" data-reqpriv><span class="rb"></span><span><b>weiblich</b></span></label><label class="op"><input type="radio" name="Geschlecht" value="Männlich"><span class="rb"></span><span><b>männlich</b></span></label><label class="op"><input type="radio" name="Geschlecht" value="Divers"><span class="rb"></span><span><b>divers</b></span></label></div>
+                <div class="ch c4"><label class="op"><input type="radio" name="Geschlecht" value="Weiblich" data-reqpriv><span class="rb"></span><span><b>weiblich</b></span></label><label class="op"><input type="radio" name="Geschlecht" value="Männlich"><span class="rb"></span><span><b>männlich</b></span></label><label class="op"><input type="radio" name="Geschlecht" value="Divers"><span class="rb"></span><span><b>divers</b></span></label><label class="op"><input type="radio" name="Geschlecht" value="Geschlechtsneutral"><span class="rb"></span><span><b>keine Angabe</b></span></label></div>
                 <span class="err" data-for="Geschlecht">Bitte auswählen.</span></div>
               <div class="f s3"><label for="vorname" id="lVor">Vorname(n)<span class="req">*</span></label><input id="vorname" name="Vorname" required autocomplete="given-name"><span class="err" data-for="Vorname">Bitte angeben.</span></div>
               <div class="f s3"><label for="nachname" id="lNach">Nachname<span class="req">*</span></label><input id="nachname" name="Nachname" required autocomplete="family-name"><span class="err" data-for="Nachname">Bitte angeben.</span></div>
@@ -1520,6 +1520,7 @@ details[open] summary .pm{transform:rotate(45deg);background:var(--ink);color:#f
     const on = w === 'Wunschkennzeichen' && !wb.closest('[data-hidden]'); wb.hidden = !on; $('#wpin').disabled = !on; KZ.wunsch.box.dataset.required = on ? '1' : '';
     const sc = $('#saisonCb').checked && !$('#saisonCb').disabled; $('#saisonBox').hidden = !sc; $('#sv').disabled = $('#sb').disabled = !sc;
     const sg = $('#schildGrp'); if (!sg.hasAttribute('data-hidden')) { const mit = w === 'Mitnahme'; sg.style.display = mit ? 'none' : ''; $$('input', sg).forEach(i => i.disabled = mit); if (mit) $('input[name=Kennzeichendruck][value=Nein]').checked = true; }
+    if (vorgang() === 'um') ['#kzv', '#kzh'].forEach(s => { const e = $(s); e.required = !!w && w !== 'Mitnahme' && !e.disabled; });
     const zo = val('Zustellung') === 'Versand an andere Anschrift' && !$('input[name=Zustellung]').disabled; $('#zustBox').hidden = !zo; ['#zname', '#zadr'].forEach(s => { $(s).disabled = !zo; $(s).required = zo; });
   }
   const preis = () => { const v = vorgang(); if (!v || v === 'neu') return 0; const d = val('Kennzeichendruck'); return PREIS[v] + (d && d !== 'Nein' && !$('input[name=Kennzeichendruck]').disabled ? 30 : 0); };
